@@ -1,0 +1,1 @@
+"""ScholarMind backend package."""

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f5" />
+    <title>ScholarMind — Research workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#library" aria-label="ScholarMind home">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8.5c4.1-2.2 8-2.2 10 0v16c-2-2.2-5.9-2.2-10 0v-16Zm20 0c-4.1-2.2-8-2.2-10 0v16c2-2.2 5.9-2.2 10 0v-16Z"/><path d="M10 12h3m-3 4h3m6-4h3m-3 4h3"/></svg></span>
+          <span><strong>ScholarMind</strong><small>RESEARCH WORKSPACE</small></span>
+        </a>
+        <button class="new-library" id="upload-trigger"><span>＋</span> Add papers</button>
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-item active" data-view="library"><span class="nav-icon">▤</span> Library <span class="nav-count" id="nav-paper-count">0</span></button>
+          <button class="nav-item" data-view="ask"><span class="nav-icon">✳</span> Ask papers</button>
+          <button class="nav-item" data-view="compare"><span class="nav-icon">⇄</span> Compare</button>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <div class="side-label">YOUR WORKSPACE</div>
+        <div class="library-context"><span class="green-dot"></span><div><strong>My library</strong><small id="library-subtitle">Your private collection</small></div><span class="more-dots">···</span></div>
+        <div class="sidebar-note"><span class="note-icon">✦</span><p>Every answer is linked to the paper and page it came from.</p></div>
+        <div class="sidebar-bottom"><span class="avatar">R</span><div><strong>Researcher</strong><small>Personal workspace</small></div><span class="settings-icon">⚙</span></div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Library</strong></div>
+          <div class="topbar-actions"><span class="status-pill"><i></i> Evidence mode on</span><button class="help-button" title="About ScholarMind">?</button></div>
+        </header>
+        <section class="view active" id="view-library">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR RESEARCH, CONNECTED</div><h1>Research library</h1><p class="page-subtitle">A thoughtful home for the papers behind your next big idea.</p></div>
+            <button class="button button-dark" id="upload-trigger-main"><span>＋</span> Add papers</button>
+          </div>
+          <div class="stats-row">
+            <div class="stat-card"><span class="stat-icon icon-library">▤</span><div><strong id="stat-papers">0</strong><span>papers in library</span></div></div>
+            <div class="stat-card"><span class="stat-icon icon-pages">▧</span><div><strong id="stat-pages">0</strong><span>pages indexed</span></div></div>
+            <div class="stat-card"><span class="stat-icon icon-ready">✓</span><div><strong id="stat-ready">0</strong><span>ready to explore</span></div></div>
+            <div class="stat-card stat-card-tip"><span class="tip-spark">✦</span><div><strong>Your evidence stays close.</strong><span>Answers link back to source pages.</span></div><span class="tip-arrow">↗</span></div>
+          </div>
+          <div class="library-toolbar"><div><h2>Your papers <span class="subtle-count" id="paper-count-label">0</span></h2><p>Pick papers to use in Ask or Compare.</p></div><div class="toolbar-controls"><label class="search-box"><span>⌕</span><input id="library-search" type="search" placeholder="Search your library" /></label><button class="button button-outline" id="select-all">Select all</button></div></div>
+          <div id="upload-drop" class="upload-drop" tabindex="0"><div class="upload-cloud">⇧</div><div><strong>Drop research papers here</strong><span>PDF files · up to 50 MB each</span></div><button class="button button-soft" id="browse-files">Browse files</button><input type="file" id="file-input" accept=".pdf,application/pdf" multiple hidden /></div>
+          <div class="upload-message" id="upload-message" aria-live="polite"></div>
+          <div class="paper-list" id="paper-list"></div>
+          <div class="empty-state" id="empty-state"><div class="empty-illustration"><span>▤</span><i>✦</i></div><h3>Your research starts here</h3><p>Add a paper and ScholarMind will make its pages searchable and ready for evidence-backed questions.</p><button class="button button-dark" id="empty-upload">＋ Upload your first paper</button><div class="empty-footnote"><span>✓</span> Private by default <b>·</b> Page-level citations <b>·</b> No invented answers</div></div>
+        </section>
+
+        <section class="view" id="view-ask">
+          <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> GROUNDED IN YOUR LIBRARY</div><h1>Ask your papers</h1><p class="page-subtitle">Explore what your selected sources say — with evidence attached.</p></div><div class="selection-badge"><span class="green-dot"></span><strong id="selected-count">0 papers selected</strong></div></div>
+          <div class="ask-layout"><div class="chat-column"><div class="chat-toolbar"><span class="chat-led"></span><span>Research assistant</span><span class="toolbar-separator"></span><span id="chat-source-label">Select papers in your library</span><button class="text-button" id="clear-chat">Clear chat</button></div><div class="chat-messages" id="chat-messages"><div class="welcome-card"><div class="welcome-icon">✳</div><span class="eyebrow">A GOOD PLACE TO START</span><h2>What are you researching?</h2><p>Ask a question across your selected papers. Each answer will show the passages that support it.</p><div class="suggestion-list"><button class="suggestion" data-question="What are the main findings across these papers?">“What are the main findings?” <span>↗</span></button><button class="suggestion" data-question="Which methods and datasets do these studies use?">“Compare their methods and datasets” <span>↗</span></button><button class="suggestion" data-question="What limitations do the authors report?">“What limitations do the authors report?” <span>↗</span></button></div></div></div><form class="chat-composer" id="chat-form"><textarea id="chat-question" rows="1" placeholder="Ask a question about your selected papers…" required></textarea><div class="composer-bottom"><span><span class="composer-lock">⌑</span> Answers are grounded in selected papers</span><button class="send-button" type="submit" title="Send question">↑</button></div></form><div class="chat-disclaimer">AI can make mistakes. Check the cited passages before relying on an answer.</div></div><aside class="evidence-column" id="evidence-panel"><div class="evidence-header"><div><span class="eyebrow">SOURCE VIEWER</span><h3>Evidence</h3></div><button class="icon-button" id="close-evidence" title="Close source viewer">×</button></div><div class="evidence-placeholder"><div class="source-page-icon">▧</div><strong>Sources appear here</strong><p>Ask a question, then select a citation to inspect its passage and original page.</p></div><div class="source-detail" id="source-detail" hidden></div></aside></div>
+        </section>
+
+        <section class="view" id="view-compare">
+          <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> STUDY BY STUDY</div><h1>Compare papers</h1><p class="page-subtitle">Bring methods and findings side by side, with their source passages.</p></div></div>
+          <div class="compare-card"><div class="compare-card-heading"><div><span class="eyebrow">COMPARISON BUILDER</span><h2>What would you like to compare?</h2><p>Select at least two papers from your library.</p></div><span class="compare-graphic">⇄</span></div><form id="compare-form"><label class="field-label">Comparison focus</label><input class="text-input" id="compare-focus" value="methods, datasets, metrics, findings, and limitations" /><div class="compare-selection" id="compare-selection"></div><div class="compare-actions"><span id="compare-count-hint">Select papers from your library to begin.</span><button class="button button-dark" type="submit" id="compare-submit" disabled>Build comparison <span>→</span></button></div></form></div><div id="compare-results" class="compare-results"></div>
+        </section>
+        <footer class="app-footer"><span>ScholarMind <b>·</b> Read deeply. Think clearly.</span><span><i class="green-dot"></i> Your papers stay on this device</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>
